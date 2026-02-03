@@ -1,0 +1,221 @@
+:root {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height: 1.4;
+  color: #111;
+  background: #f6f7fb;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+.content { flex: 1; padding: 18px; max-width: 1200px; width: 100%; margin: 0 auto; }
+.footer { padding: 12px 18px; color: #555; font-size: 12px; border-top: 1px solid #e6e6ee; background: #fff; }
+
+.topbar {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid #e6e6ee;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo {
+  width: 40px; height: 40px; border-radius: 12px;
+  display: grid; place-items: center;
+  background: #111; color: #fff; font-weight: 700;
+}
+.title { font-weight: 800; }
+.subtitle { font-size: 12px; color: #666; margin-top: 2px; }
+
+.tabs { display: flex; gap: 8px; }
+.tab {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.tab.active { border-color: #111; }
+
+.pageHeader h2 { margin: 0; }
+.pageHeader p { margin: 6px 0 14px; color: #555; }
+
+.card {
+  background: #fff;
+  border: 1px solid #e6e6ee;
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+
+.form { display: grid; gap: 10px; margin-top: 10px; }
+label { display: grid; gap: 6px; font-size: 13px; color: #333; }
+input, textarea, select {
+  padding: 10px 10px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  outline: none;
+  font: inherit;
+  background: #fff;
+}
+textarea { resize: vertical; }
+
+.btn {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #111;
+  background: #111;
+  color: #fff;
+  cursor: pointer;
+}
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.btnGhost {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+}
+.btnGhost:hover { border-color: #bbb; }
+
+.row { display: flex; align-items: center; }
+.between { justify-content: space-between; }
+.wrap { flex-wrap: wrap; }
+.gap12 { gap: 12px; }
+.mt12 { margin-top: 12px; }
+
+.muted { color: #666; }
+.error {
+  color: #b00020;
+  background: #fff1f2;
+  border: 1px solid #ffd6db;
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+.list { margin-top: 10px; display: grid; gap: 10px; }
+.listRow { display: flex; gap: 10px; align-items: center; padding: 10px; border: 1px solid #eee; border-radius: 12px; }
+.avatar {
+  width: 36px; height: 36px; border-radius: 12px;
+  display: grid; place-items: center;
+  background: #111; color: #fff; font-weight: 700;
+}
+.listTitle { font-weight: 700; }
+.listSub { font-size: 12px; color: #666; }
+
+.filters { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; }
+.field { display: grid; gap: 6px; }
+.field label { margin: 0; font-size: 12px; color: #555; }
+
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+@media (max-width: 900px) { .board { grid-template-columns: 1fr; } }
+
+.column { background: #fff; border: 1px solid #e6e6ee; border-radius: 14px; overflow: hidden; }
+.columnHeader {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 12px;
+  border-bottom: 1px solid #eee;
+}
+.columnTitle { font-weight: 800; }
+.pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #ddd;
+  font-size: 12px;
+  color: #444;
+}
+.columnBody { padding: 12px; display: grid; gap: 10px; min-height: 140px; }
+.empty { color: #777; font-size: 13px; padding: 8px; border: 1px dashed #ddd; border-radius: 12px; text-align: center; }
+
+.taskCard {
+  text-align: left;
+  border: 1px solid #eee;
+  border-radius: 14px;
+  padding: 10px;
+  background: #fff;
+  cursor: pointer;
+}
+.taskCard:hover { border-color: #ccc; }
+.taskTitle { font-weight: 800; }
+.taskDesc { margin-top: 6px; font-size: 13px; color: #555; }
+.taskMeta { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.chip {
+  font-size: 12px;
+  padding: 4px 10px;
+  border: 1px solid #ddd;
+  border-radius: 999px;
+  background: #fff;
+}
+.chip.subtle { color: #666; background: #fafafa; }
+
+.createTask { position: relative; }
+.popover {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  width: 360px;
+  max-width: 92vw;
+  background: #fff;
+  border: 1px solid #e6e6ee;
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+  z-index: 4;
+}
+.popoverHeader { font-weight: 800; margin-bottom: 8px; }
+
+.panelBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 10;
+}
+.panel {
+  width: 520px;
+  max-width: 95vw;
+  height: 100%;
+  background: #fff;
+  border-left: 1px solid #e6e6ee;
+  display: flex;
+  flex-direction: column;
+}
+.panelHeader {
+  padding: 14px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.panelTitle { font-weight: 900; font-size: 16px; }
+.panelSub { color: #666; font-size: 12px; margin-top: 4px; }
+.panelBody { padding: 14px; overflow: auto; display: grid; gap: 14px; }
+
+.section { border: 1px solid #eee; border-radius: 14px; padding: 12px; }
+.section h4 { margin: 0 0 10px; }
+
+.kv { display: grid; grid-template-columns: 140px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px dashed #eee; }
+.kv:last-child { border-bottom: 0; }
+.k { color: #666; font-size: 12px; }
+.v { font-weight: 600; }
+
+.activity { display: grid; gap: 10px; }
+.activityRow { display: flex; gap: 10px; align-items: flex-start; }
+.dot {
+  width: 10px; height: 10px; margin-top: 6px;
+  border-radius: 999px; background: #111;
+}
+.activityMsg { font-weight: 700; }
+.activityTime { font-size: 12px; color: #666; margin-top: 2px; }
